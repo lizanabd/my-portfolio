@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lizan Abdul Salam | Aspiring AI Engineer &amp; Developer</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Lizan Abdul Salam — BCA Applied AI and Data Analytics student at Jain University, Kochi. Exploring artificial intelligence, Python, and software development."
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Minimal Geometric SVG Favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23090A0F'/%3E%3Cpath d='M12 9V27H25V23.2H15.8V9H12Z' fill='%23F5F5F7'/%3E%3Ccircle cx='24' cy='12' r='2.6' fill='%237895FF'/%3E%3C/svg%3E"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Subtle Editorial Grain & Scroll Progress -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom Desktop Cursor (Disabled automatically on touch devices) -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- =====================================================================
+       INITIAL LOADING SEQUENCE
+  ====================================================================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none">
+          <rect x="1" y="1" width="34" height="34" rx="8" stroke="currentColor" stroke-opacity="0.22" />
+          <path d="M12 9V27H25V23.2H15.8V9H12Z" fill="currentColor" />
+          <circle cx="24" cy="12" r="2.6" fill="#7895FF" />
+        </svg>
+        <span class="preloader-wordmark">LIZAN</span>
+      </div>
+      <div class="preloader-track">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+      <div class="preloader-meta">
+        <span class="mono-label">INITIALIZING PORTFOLIO</span>
+        <span class="mono-label" id="preloader-percent">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       NAVIGATION HEADER
+  ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" aria-label="Lizan Abdul Salam Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="8" stroke="currentColor" stroke-opacity="0.22" />
+          <path d="M12 9V27H25V23.2H15.8V9H12Z" fill="currentColor" />
+          <circle cx="24" cy="12" r="2.6" fill="#7895FF" />
+        </svg>
+        <span class="brand-text">LIZAN</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#journey" class="nav-link" data-section="journey">Journey</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#achievements" class="nav-link" data-section="achievements">Achievements</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobile-backdrop"></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-header">
+        <span class="brand-text">LIZAN</span>
+        <button type="button" class="mobile-close-btn" id="mobile-close-btn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link"><span class="nav-index">01</span>Home</a></li>
+        <li><a href="#about" class="mobile-nav-link"><span class="nav-index">02</span>About</a></li>
+        <li><a href="#skills" class="mobile-nav-link"><span class="nav-index">03</span>Skills</a></li>
+        <li><a href="#journey" class="mobile-nav-link"><span class="nav-index">04</span>Journey</a></li>
+        <li><a href="#projects" class="mobile-nav-link"><span class="nav-index">05</span>Projects</a></li>
+        <li><a href="#achievements" class="mobile-nav-link"><span class="nav-index">06</span>Achievements</a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span class="nav-index">07</span>Contact</a></li>
+      </ul>
+
+      <div class="mobile-drawer-footer">
+        <a href="mailto:contact.lizan@gmail.com" class="mobile-email-link">contact.lizan@gmail.com</a>
+        <div class="mobile-socials">
+          <a href="https://github.com/lizanabd" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/lizanabdulsalam/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://leetcode.com/u/lizanabdulsalam/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN CONTENT
+  ====================================================================== -->
+  <main id="main-content">
+    <!-- -------------------------------------------------------------------
+         SECTION 1: HERO — THE FIRST IMPRESSION
+    -------------------------------------------------------------------- -->
+    <section class="section hero" id="home" aria-labelledby="hero-heading">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-glow hero-glow-primary"></div>
+        <div class="hero-glow hero-glow-secondary"></div>
+      </div>
+
+      <div class="container hero-layout">
+        <!-- Left Column: Editorial Identity & Actions -->
+        <div class="hero-content">
+          <div class="status-pill hero-reveal" style="--delay: 0.05s">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="mono-label">BCA APPLIED AI &amp; DATA ANALYTICS · JAIN UNIVERSITY, KOCHI</span>
+          </div>
+
+          <h1 class="hero-title hero-reveal" id="hero-heading" style="--delay: 0.12s">
+            <span class="title-line">Lizan</span>
+            <span class="title-line title-line-accent">Abdul Salam</span>
+          </h1>
+
+          <p class="hero-designation hero-reveal" style="--delay: 0.18s">
+            Aspiring AI Engineer <span class="sep">/</span> Python Developer <span class="sep">/</span>
+            <span class="typing-wrapper">
+              <span id="hero-typing-text">Applied AI &amp; Data Analytics Student</span><span class="typing-caret" aria-hidden="true"></span>
+            </span>
+          </p>
+
+          <p class="hero-intro hero-reveal" style="--delay: 0.24s">
+            Exploring the intersection of technology, programming, and artificial intelligence.
+            I enjoy learning how systems work from the ground up, experimenting with ideas, and
+            building digital experiences that turn curiosity into something real.
+          </p>
+
+          <div class="hero-actions hero-reveal" style="--delay: 0.3s">
+            <a href="#projects" class="btn btn-primary" data-magnetic>
+              <span>Explore My Work</span>
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 10h10M11 6l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary" data-magnetic>
+              <span>Get In Touch</span>
+            </a>
+          </div>
+
+          <div class="hero-footer-meta hero-reveal" style="--delay: 0.36s">
+            <div class="hero-socials" aria-label="Social and Coding Profiles">
+              <a
+                href="https://github.com/lizanabd"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="GitHub Profile"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/lizanabdulsalam/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="LinkedIn Profile"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a
+                href="https://leetcode.com/u/lizanabdulsalam/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="LeetCode Profile"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.483 2.26a1.1 1.1 0 0 0-1.556.03L5.21 9.48a4.78 4.78 0 0 0 0 6.62l3.87 4.02a4.54 4.54 0 0 0 6.53 0l2.8-2.9a1.1 1.1 0 0 0-1.58-1.52l-2.8 2.9a2.34 2.34 0 0 1-3.37 0L6.8 14.58a2.58 2.58 0 0 1 0-3.58l6.71-7.18a1.1 1.1 0 0 0-.03-1.56Zm2.59 6.6a1.1 1.1 0 0 0-1.56.02l-1.92 1.98a1.1 1.1 0 1 0 1.58 1.52l1.92-1.98a1.1 1.1 0 0 0-.02-1.54ZM9.7 11.75a1.1 1.1 0 0 0 0 2.2h9.2a1.1 1.1 0 0 0 0-2.2H9.7Z" />
+                </svg>
+                <span>LeetCode</span>
+              </a>
+            </div>
+            <span class="hero-location mono-label">Kerala, India</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive CSS 3D Spatial Composition -->
+        <div class="hero-visual hero-reveal" style="--delay: 0.28s" aria-hidden="true">
+          <div class="scene-3d" id="hero-scene-3d">
+            <div class="scene-pivot" id="hero-scene-pivot">
+              <!-- Ambient Depth Core -->
+              <div class="core-aura"></div>
+
+              <!-- Orbital Rings in Real 3D Planes -->
+              <div class="orbit-ring orbit-ring-1">
+                <span class="orbit-node"></span>
+              </div>
+              <div class="orbit-ring orbit-ring-2">
+                <span class="orbit-node orbit-node-violet"></span>
+              </div>
+              <div class="orbit-ring orbit-ring-3"></div>
+
+              <!-- 6-Faced CSS 3D Geometric Cube -->
+              <div class="cube-3d">
+                <div class="cube-face cube-front">
+                  <span class="cube-glyph">AI</span>
+                </div>
+                <div class="cube-face cube-back">
+                  <span class="cube-glyph">{ }</span>
+                </div>
+                <div class="cube-face cube-right">
+                  <span class="cube-glyph">PY</span>
+                </div>
+                <div class="cube-face cube-left">
+                  <span class="cube-glyph">SQL</span>
+                </div>
+                <div class="cube-face cube-top"></div>
+                <div class="cube-face cube-bottom"></div>
+              </div>
+
+              <!-- Inner Floating Core Sphere -->
+              <div class="core-sphere"></div>
+
+              <!-- Layered Depth Glass Panels -->
+              <div class="depth-panel depth-panel-top">
+                <span class="panel-dot"></span>
+                <div>
+                  <span class="panel-label">TRACK</span>
+                  <span class="panel-value">Applied AI &amp; Data</span>
+                </div>
+              </div>
+
+              <div class="depth-panel depth-panel-bottom">
+                <span class="panel-code">def explore():</span>
+                <span class="panel-sub">curiosity -&gt; software</span>
+              </div>
+
+              <div class="depth-panel depth-panel-side">
+                <span class="panel-label">BASE</span>
+                <span class="panel-value">Kochi, IN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Elegant Scroll Indicator -->
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="mono-label">SCROLL</span>
+        <span class="scroll-line">
+          <span class="scroll-pulse"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 2: ABOUT — MY STORY
+    -------------------------------------------------------------------- -->
+    <section class="section about-section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-index mono-label">01 / ABOUT</span>
+          <h2 class="section-title" id="about-heading">
+            Curiosity first.<br />
+            <span class="text-muted">Building toward intelligent systems.</span>
+          </h2>
+        </div>
+
+        <div class="about-grid">
+          <!-- Editorial Narrative -->
+          <div class="about-narrative" data-reveal>
+            <p class="about-lead">
+              I'm Lizan Abdul Salam—a first-year BCA Applied AI and Data Analytics student at
+              <strong>Jain University, Kochi</strong>, focused on understanding how software and
+              artificial intelligence work from first principles.
+            </p>
+            <p class="about-body">
+              Choosing Applied AI and Data Analytics came from a straightforward curiosity: I wanted
+              to go beyond using technology and understand how systems reason, process data, and solve
+              real problems. Right now, I'm building a strong foundation in programming, databases,
+              and web technologies—experimenting with code, dissecting concepts, and developing the
+              discipline required to ship reliable digital products.
+            </p>
+            <p class="about-body">
+              I approach learning as an iterative craft. Every script, query, and interface I study
+              moves me closer to my goal of becoming an AI engineer and technology developer who builds
+              tools that feel both thoughtful and useful.
+            </p>
+
+            <!-- Structured Personal Ledger -->
+            <dl class="about-facts">
+              <div class="fact-item">
+                <dt class="mono-label">DEGREE</dt>
+                <dd>BCA – Applied AI &amp; Data Analytics</dd>
+              </div>
+              <div class="fact-item">
+                <dt class="mono-label">INSTITUTION</dt>
+                <dd>Jain University, Kochi</dd>
+              </div>
+              <div class="fact-item">
+                <dt class="mono-label">SCHOOL</dt>
+                <dd>School of Future Technology</dd>
+              </div>
+              <div class="fact-item">
+                <dt class="mono-label">LOCATION</dt>
+                <dd>Kerala, India</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Editorial Visual / Optional Portrait Slot -->
+          <div class="about-visual-col" data-reveal style="--reveal-delay: 0.14s">
+            <div class="portrait-frame" id="profile-frame" data-tilt>
+              <div class="portrait-inner" id="profile-inner">
+                <!-- Default Architectural Monogram Placeholder (Replaced automatically if profileImage is set in script.js) -->
+                <div class="portrait-placeholder">
+                  <div class="placeholder-grid" aria-hidden="true"></div>
+                  <svg class="placeholder-monogram" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <rect x="6" y="6" width="108" height="108" rx="22" stroke="rgba(255,255,255,0.14)" />
+                    <path d="M40 30V90H82V78H52V30H40Z" fill="rgba(245,245,247,0.9)" />
+                    <circle cx="80" cy="40" r="7" fill="#7895FF" />
+                  </svg>
+                  <span class="mono-label placeholder-caption">LIZAN ABDUL SALAM</span>
+                  <span class="placeholder-sub">Aspiring AI Engineer · Kerala, IN</span>
+                </div>
+              </div>
+              <div class="portrait-meta">
+                <span class="mono-label">STATUS</span>
+                <span class="portrait-status">First-Year Undergraduate · Learning &amp; Building</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 3: SKILLS — WHAT I WORK WITH
+    -------------------------------------------------------------------- -->
+    <section class="section skills-section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header section-header-split" data-reveal>
+          <div>
+            <span class="section-index mono-label">02 / SKILLS</span>
+            <h2 class="section-title" id="skills-heading">
+              Foundations &amp;<br />
+              <span class="text-muted">active toolkit.</span>
+            </h2>
+          </div>
+          <div class="skills-legend" aria-label="Skill familiarity legend">
+            <span class="legend-item">
+              <span class="legend-dot legend-dot-familiar" aria-hidden="true"></span>
+              <span>Familiar</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot legend-dot-learning" aria-hidden="true"></span>
+              <span>Learning</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Populated dynamically from PORTFOLIO_DATA.skills in js/script.js -->
+        <div class="skills-categories" id="skills-container"></div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 4: EDUCATION & JOURNEY
+    -------------------------------------------------------------------- -->
+    <section class="section journey-section" id="journey" aria-labelledby="journey-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-index mono-label">03 / JOURNEY</span>
+          <h2 class="section-title" id="journey-heading">
+            Education &amp;<br />
+            <span class="text-muted">learning path.</span>
+          </h2>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-rail" aria-hidden="true">
+            <div class="timeline-progress" id="timeline-progress"></div>
+          </div>
+          <!-- Populated dynamically from PORTFOLIO_DATA.journey in js/script.js -->
+          <div class="timeline-list" id="journey-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 5: PROJECTS — THINGS I'VE BUILT
+    -------------------------------------------------------------------- -->
+    <section class="section projects-section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header section-header-split" data-reveal>
+          <div>
+            <span class="section-index mono-label">04 / PROJECTS</span>
+            <h2 class="section-title" id="projects-heading">
+              Selected<br />
+              <span class="text-muted">experiments &amp; builds.</span>
+            </h2>
+          </div>
+          <span class="mono-label archive-counter" id="projects-counter">00 PUBLISHED</span>
+        </div>
+
+        <!-- Dynamic Container: Shows crafted empty state until verified projects are added -->
+        <div id="projects-container"></div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 6: ACHIEVEMENTS & CERTIFICATIONS
+    -------------------------------------------------------------------- -->
+    <section class="section milestones-section" id="achievements" aria-labelledby="achievements-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-index mono-label">05 / MILESTONES</span>
+          <h2 class="section-title" id="achievements-heading">
+            Achievements &amp;<br />
+            <span class="text-muted">certifications.</span>
+          </h2>
+        </div>
+
+        <div class="milestones-stack">
+          <!-- Achievements Subsection -->
+          <div class="milestone-block" data-reveal>
+            <div class="subsection-head">
+              <h3 class="subsection-title">Achievements</h3>
+              <span class="mono-label" id="achievements-counter">00 RECORDED</span>
+            </div>
+            <div id="achievements-container"></div>
+          </div>
+
+          <!-- Certifications Subsection -->
+          <div class="milestone-block" id="certifications" data-reveal>
+            <div class="subsection-head">
+              <h3 class="subsection-title">Certifications</h3>
+              <span class="mono-label" id="certifications-counter">00 RECORDED</span>
+            </div>
+            <div id="certifications-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         OPTIONAL SECTION: LEARNING & EXTRACURRICULAR ACTIVITIES
+         Automatically hidden when PORTFOLIO_DATA.activities is empty
+    -------------------------------------------------------------------- -->
+    <section class="section activities-section" id="activities" aria-labelledby="activities-heading" hidden>
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-index mono-label">COMMUNITY &amp; LEARNING</span>
+          <h2 class="section-title" id="activities-heading">
+            Workshops &amp;<br />
+            <span class="text-muted">extracurriculars.</span>
+          </h2>
+        </div>
+        <div class="activities-grid" id="activities-container"></div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------
+         SECTION 7: CONTACT — LET'S CONNECT
+    -------------------------------------------------------------------- -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-index mono-label">06 / CONTACT</span>
+          <h2 class="section-title" id="contact-heading">
+            Let's connect<br />
+            <span class="text-muted">and exchange ideas.</span>
+          </h2>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Direct Channels -->
+          <div class="contact-info" data-reveal>
+            <p class="contact-lead">
+              Always open to connecting with fellow students, developers, and anyone curious about
+              AI, software engineering, and building meaningful projects.
+            </p>
+
+            <div class="contact-email-card" data-tilt>
+              <span class="mono-label">DIRECT EMAIL</span>
+              <a href="mailto:contact.lizan@gmail.com" class="contact-email-address">
+                contact.lizan@gmail.com
+              </a>
+              <button type="button" class="copy-email-btn" id="copy-email-btn">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="7" y="7" width="9" height="9" rx="2" />
+                  <path d="M4 13V5a2 2 0 0 1 2-2h8" stroke-linecap="round" />
+                </svg>
+                <span id="copy-email-label">Copy email address</span>
+              </button>
+            </div>
+
+            <div class="contact-profiles">
+              <span class="mono-label">PROFILES</span>
+              <div class="profile-link-list">
+                <a
+                  href="https://github.com/lizanabd"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="profile-link-row"
+                >
+                  <span class="profile-link-name">GitHub</span>
+                  <span class="profile-link-handle">@lizanabd</span>
+                  <svg class="profile-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M6 14L14 6M8 6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/lizanabdulsalam/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="profile-link-row"
+                >
+                  <span class="profile-link-name">LinkedIn</span>
+                  <span class="profile-link-handle">/in/lizanabdulsalam</span>
+                  <svg class="profile-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M6 14L14 6M8 6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <a
+                  href="https://leetcode.com/u/lizanabdulsalam/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="profile-link-row"
+                >
+                  <span class="profile-link-name">LeetCode</span>
+                  <span class="profile-link-handle">/u/lizanabdulsalam</span>
+                  <svg class="profile-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M6 14L14 6M8 6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Validated Contact Form -->
+          <div class="contact-form-panel" data-reveal style="--reveal-delay: 0.12s">
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="contact-name" class="form-label">Name</label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    class="form-input"
+                    placeholder="Your full name"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="form-error" id="error-name" role="alert"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-email" class="form-label">Email</label>
+                  <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    class="form-input"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="form-error" id="error-email" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-subject" class="form-label">Subject</label>
+                <input
+                  type="text"
+                  id="contact-subject"
+                  name="subject"
+                  class="form-input"
+                  placeholder="What would you like to discuss?"
+                  required
+                />
+                <span class="form-error" id="error-subject" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message" class="form-label">Message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="5"
+                  class="form-input form-textarea"
+                  placeholder="Write your message here..."
+                  required
+                ></textarea>
+                <span class="form-error" id="error-message" role="alert"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="contact-submit" data-magnetic>
+                  <span>Send Message</span>
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Validation & Delivery Status Feedback -->
+              <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo" aria-label="Back to top">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="34" height="34" rx="8" stroke="currentColor" stroke-opacity="0.22" />
+            <path d="M12 9V27H25V23.2H15.8V9H12Z" fill="currentColor" />
+            <circle cx="24" cy="12" r="2.6" fill="#7895FF" />
+          </svg>
+          <span class="brand-text">LIZAN</span>
+        </a>
+        <p class="footer-copy">
+          &copy; <span id="current-year"></span> Lizan Abdul Salam. Built with pure HTML, CSS &amp; JavaScript.
+        </p>
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="https://github.com/lizanabd" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/lizanabdulsalam/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://leetcode.com/u/lizanabdulsalam/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+          <a href="mailto:contact.lizan@gmail.com">Email</a>
+        </div>
+
+        <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M10 15V5M6 9l4-4 4 4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       CERTIFICATE PREVIEW MODAL (Ready for Future Certifications)
+  ====================================================================== -->
+  <div
+    class="modal"
+    id="certificate-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-cert-title"
+    aria-hidden="true"
+  >
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label" id="modal-cert-issuer">ISSUER</span>
+          <h3 class="modal-title" id="modal-cert-title">Certificate Title</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close certificate preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-image-wrap" id="modal-image-wrap"></div>
+      </div>
+      <div class="modal-footer">
+        <span class="mono-label" id="modal-cert-date">DATE</span>
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary btn-sm"
+          id="modal-cert-link"
+          hidden
+        >
+          Verify Credential
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
